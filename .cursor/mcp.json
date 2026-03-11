@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "kis-mcp": {
+      "command": "node",
+      "args": ["./mcp/kis-mcp-server/index.js"],
+      "env": {
+        "KIS_APP_KEY": "your-kis-app-key",
+        "KIS_APP_SECRET": "your-kis-app-secret",
+        "KIS_INVESTMENT_TYPE": "F"
+      }
+    }
+  }
+}
