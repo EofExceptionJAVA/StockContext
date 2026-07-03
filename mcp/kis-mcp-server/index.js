@@ -131,7 +131,6 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params
 
   try {
-    const token = await getAccessToken()
     const isMock = INVESTMENT_TYPE !== 'T'
 
     if (name === 'get_trade_mode') {
@@ -148,6 +147,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     }
 
     if (name === 'get_stock_price') {
+      const token = await getAccessToken()
       const response = await axios.get(
         `${BASE_URL}/uapi/domestic-stock/v1/quotations/inquire-price`,
         {
@@ -172,6 +172,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         ? (isBuy ? 'VTTC0802U' : 'VTTC0801U')
         : (isBuy ? 'TTTC0802U' : 'TTTC0801U')
 
+      const token = await getAccessToken()
       const response = await axios.post(
         `${BASE_URL}/uapi/domestic-stock/v1/trading/order-cash`,
         {
